@@ -1,0 +1,170 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Safe Watch Kids Pro",
+      "category": "kids",
+      "price": 1290000,
+      "image": "https://img6.thuthuatphanmem.vn/uploads/2022/01/27/anh-thu-cung-cute-de-thuong_014113010.jpg",
+      "description": "Đồng hồ thông minh định vị GPS cho trẻ em 4-12 tuổi",
+      "features": ["GPS chính xác", "Chống nước IP67", "Gọi 2 chiều", "Pin 5 ngày"],
+      "ageGroup": "4-12 tuổi",
+      "stock": 50
+    },
+    {
+      "id": "2",
+      "name": "Safe Band Teen",
+      "category": "teen",
+      "price": 890000,
+      "image": "https://img6.thuthuatphanmem.vn/uploads/2022/01/27/anh-thu-cung-cute-de-thuong_014113010.jpg",
+      "description": "Vòng đeo tay định vị thông minh cho thanh thiếu niên",
+      "features": ["Định vị GPS/LBS", "Theo dõi sức khỏe", "Thông báo thông minh", "Pin 7 ngày"],
+      "ageGroup": "13-18 tuổi",
+      "stock": 35
+    },
+    {
+      "id": "3",
+      "name": "Safe Watch Senior",
+      "category": "elderly",
+      "price": 1490000,
+      "image": "https://img6.thuthuatphanmem.vn/uploads/2022/01/27/anh-thu-cung-cute-de-thuong_014113010.jpg",
+      "description": "Đồng hồ định vị cho người cao tuổi với nút SOS",
+      "features": ["Nút SOS khẩn cấp", "Màn hình lớn", "Nhắc uống thuốc", "Chống nước"],
+      "ageGroup": "60+ tuổi",
+      "stock": 28
+    },
+    {
+      "id": "4",
+      "name": "Safe Tracker Mini",
+      "category": "kids",
+      "price": 690000,
+      "image": "https://img6.thuthuatphanmem.vn/uploads/2022/01/27/anh-thu-cung-cute-de-thuong_014113010.jpg",
+      "description": "Thiết bị định vị mini gắn ba lô cho trẻ nhỏ",
+      "features": ["Siêu nhỏ gọn", "Pin 10 ngày", "Chống nước", "Cảnh báo vùng an toàn"],
+      "ageGroup": "3-8 tuổi",
+      "stock": 60
+    },
+    {
+      "id": "5",
+      "name": "Safe Watch Kids Basic",
+      "category": "kids",
+      "price": 790000,
+      "image": "https://img6.thuthuatphanmem.vn/uploads/2022/01/27/anh-thu-cung-cute-de-thuong_014113010.jpg",
+      "description": "Đồng hồ định vị cơ bản cho trẻ mẫu giáo",
+      "features": ["Dễ sử dụng", "Màu sắc vui nhộn", "Gọi khẩn cấp", "Pin 4 ngày"],
+      "ageGroup": "3-7 tuổi",
+      "stock": 45
+    },
+    {
+      "id": "6",
+      "name": "Safe Band Sport Teen",
+      "category": "teen",
+      "price": 1190000,
+      "image": "https://img6.thuthuatphanmem.vn/uploads/2022/01/27/anh-thu-cung-cute-de-thuong_014113010.jpg",
+      "description": "Vòng thể thao định vị cho teen năng động",
+      "features": ["Chống nước 5ATM", "Đo nhịp tim", "Chế độ thể thao", "Pin 10 ngày"],
+      "ageGroup": "12-18 tuổi",
+      "stock": 40
+    },
+    {
+      "id": "7",
+      "name": "Safe Pendant Senior",
+      "category": "elderly",
+      "price": 990000,
+      "image": "https://img6.thuthuatphanmem.vn/uploads/2022/01/27/anh-thu-cung-cute-de-thuong_014113010.jpg",
+      "description": "Mặt dây chuyền định vị SOS cho người già",
+      "features": ["Thiết kế trang sức", "Nút SOS lớn", "Nhẹ nhàng", "Pin 15 ngày"],
+      "ageGroup": "65+ tuổi",
+      "stock": 32
+    },
+    {
+      "id": "8",
+      "name": "Safe Watch Premium Kids",
+      "category": "kids",
+      "price": 1590000,
+      "image": "https://img6.thuthuatphanmem.vn/uploads/2022/01/27/anh-thu-cung-cute-de-thuong_014113010.jpg",
+      "description": "Đồng hồ thông minh cao cấp với camera cho trẻ em",
+      "features": ["Camera video call", "4G LTE", "AI trợ lý", "Pin 6 ngày"],
+      "ageGroup": "8-14 tuổi",
+      "stock": 25
+    },
+    {
+      "id": "9",
+      "name": "Safe Band Fitness Teen",
+      "category": "teen",
+      "price": 950000,
+      "image": "/placeholder.svg?height=400&width=400",
+      "description": "Vòng theo dõi sức khỏe và định vị cho teen",
+      "features": ["Đo SpO2", "Giấc ngủ", "Stress", "Pin 12 ngày"],
+      "ageGroup": "13-19 tuổi",
+      "stock": 38
+    },
+    {
+      "id": "10",
+      "name": "Safe Watch Health Senior",
+      "category": "elderly",
+      "price": 1790000,
+      "image": "/placeholder.svg?height=400&width=400",
+      "description": "Đồng hồ sức khỏe định vị cho người cao tuổi",
+      "features": ["Đo huyết áp", "ECG", "Phát hiện ngã", "Pin 5 ngày"],
+      "ageGroup": "60+ tuổi",
+      "stock": 20
+    },
+    {
+      "id": "11",
+      "name": "Safe Clip Kids",
+      "category": "kids",
+      "price": 590000,
+      "image": "/placeholder.svg?height=400&width=400",
+      "description": "Kẹp định vị gắn quần áo, giày dép",
+      "features": ["Siêu nhỏ", "Kẹp chắc chắn", "Chống nước", "Pin 8 ngày"],
+      "ageGroup": "2-10 tuổi",
+      "stock": 55
+    },
+    {
+      "id": "12",
+      "name": "Safe Watch Style Teen",
+      "category": "teen",
+      "price": 1390000,
+      "image": "/placeholder.svg?height=400&width=400",
+      "description": "Đồng hồ thời trang định vị cho teen sành điệu",
+      "features": ["Thiết kế thời trang", "Màn hình AMOLED", "Tùy chỉnh mặt đồng hồ", "Pin 8 ngày"],
+      "ageGroup": "14-19 tuổi",
+      "stock": 30
+    }
+  ],
+  "categories": [
+    {
+      "id": "kids",
+      "name": "Trẻ em",
+      "description": "Thiết bị định vị cho trẻ em 2-12 tuổi",
+      "ageRange": "2-12 tuổi"
+    },
+    {
+      "id": "teen",
+      "name": "Thanh thiếu niên",
+      "description": "Thiết bị thông minh cho teen 13-19 tuổi",
+      "ageRange": "13-19 tuổi"
+    },
+    {
+      "id": "elderly",
+      "name": "Người cao tuổi",
+      "description": "Thiết bị an toàn cho người già 60+",
+      "ageRange": "60+ tuổi"
+    }
+  ],
+  "users": [
+    {
+      "email": "admin@safe.com",
+      "password": "admin123",
+      "name": "Admin Safe",
+      "role": "admin"
+    },
+    {
+      "email": "user@safe.com",
+      "password": "user123",
+      "name": "Người dùng",
+      "role": "user"
+    }
+  ]
+}
