@@ -19,7 +19,19 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { useToast } from "@/components/ui/use-toast"
 import { Trash2, Plus, Package, ShoppingBag, Users, DollarSign, Calendar } from "lucide-react"
 import { formatPrice } from "@/lib/utils"
 import Image from "next/image"
@@ -35,6 +47,7 @@ interface DatabaseUser {
 export default function AdminDashboard() {
   const router = useRouter()
   const { user, products, setProducts, orders, updateOrderStatus } = useStore()
+  const { toast } = useToast()
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false)
   const [newProduct, setNewProduct] = useState<Partial<Product>>({
     name: "",
@@ -69,6 +82,11 @@ export default function AdminDashboard() {
       setProducts(data.products)
     } catch (error) {
       console.error("Failed to load products:", error)
+      toast({
+        title: "Lỗi",
+        description: "Không thể tải danh sách sản phẩm.",
+        variant: "destructive",
+      })
     } finally {
       setLoadingProducts(false)
     }
@@ -81,23 +99,41 @@ export default function AdminDashboard() {
       setDbUsers(data.users)
     } catch (error) {
       console.error("Failed to load users:", error)
+      toast({
+        title: "Lỗi",
+        description: "Không thể tải danh sách người dùng.",
+        variant: "destructive",
+      })
     } finally {
       setLoadingUsers(false)
     }
   }
 
   const handleDeleteUser = async (userId: string) => {
-    if (confirm("Bạn có chắc muốn xóa tài khoản này?")) {
-      try {
-        const response = await fetch(`/api/users?id=${userId}`, {
-          method: "DELETE",
+    try {
+      const response = await fetch(`/api/users?id=${userId}`, {
+        method: "DELETE",
+      })
+      if (response.ok) {
+        toast({
+          title: "Thành công",
+          description: "Đã xóa tài khoản người dùng.",
         })
-        if (response.ok) {
-          loadUsers()
-        }
-      } catch (error) {
-        console.error("Failed to delete user:", error)
+        loadUsers()
+      } else {
+        toast({
+          title: "Lỗi",
+          description: "Không thể xóa tài khoản.",
+          variant: "destructive",
+        })
       }
+    } catch (error) {
+      console.error("Failed to delete user:", error)
+      toast({
+        title: "Lỗi",
+        description: "Đã xảy ra lỗi kết nối.",
+        variant: "destructive",
+      })
     }
   }
 
@@ -107,7 +143,11 @@ export default function AdminDashboard() {
 
   const handleAddProduct = async () => {
     if (!newProduct.name || !newProduct.price || !newProduct.description) {
-      alert("Vui lòng điền đầy đủ thông tin sản phẩm")
+      toast({
+        title: "Thiếu thông tin",
+        description: "Vui lòng điền đầy đủ tên, giá và mô tả sản phẩm.",
+        variant: "destructive",
+      })
       return
     }
 
@@ -144,26 +184,52 @@ export default function AdminDashboard() {
           stock: 0,
         })
         setFeatureInput("")
+        toast({
+          title: "Thành công",
+          description: "Đã thêm sản phẩm mới.",
+        })
+      } else {
+        toast({
+          title: "Lỗi",
+          description: "Không thể thêm sản phẩm.",
+          variant: "destructive",
+        })
       }
     } catch (error) {
       console.error("Failed to add product:", error)
-      alert("Không thể thêm sản phẩm")
+      toast({
+        title: "Lỗi",
+        description: "Đã xảy ra lỗi kết nối.",
+        variant: "destructive",
+      })
     }
   }
 
   const handleDeleteProduct = async (productId: string) => {
-    if (confirm("Bạn có chắc muốn xóa sản phẩm này?")) {
-      try {
-        const response = await fetch(`/api/products?id=${productId}`, {
-          method: "DELETE",
+    try {
+      const response = await fetch(`/api/products?id=${productId}`, {
+        method: "DELETE",
+      })
+      if (response.ok) {
+        await loadProducts()
+        toast({
+          title: "Thành công",
+          description: "Đã xóa sản phẩm.",
         })
-        if (response.ok) {
-          await loadProducts()
-        }
-      } catch (error) {
-        console.error("Failed to delete product:", error)
-        alert("Không thể xóa sản phẩm")
+      } else {
+        toast({
+          title: "Lỗi",
+          description: "Không thể xóa sản phẩm.",
+          variant: "destructive",
+        })
       }
+    } catch (error) {
+      console.error("Failed to delete product:", error)
+      toast({
+        title: "Lỗi",
+        description: "Đã xảy ra lỗi kết nối.",
+        variant: "destructive",
+      })
     }
   }
 
@@ -184,10 +250,15 @@ export default function AdminDashboard() {
     })
   }
 
-  const totalRevenue = orders.reduce((sum, order) => sum + order.total, 0)
+  // 👇 THAY ĐỔI 1: Lọc các đơn hàng đã giao thành công
+  const completedOrders = orders.filter((order) => order.status === "delivered");
+
+  // 👇 THAY ĐỔI 2: Chỉ tính tổng doanh thu từ các đơn đã giao
+  const totalRevenue = completedOrders.reduce((sum, order) => sum + order.total, 0)
   const pendingOrders = orders.filter((o) => o.status === "pending").length
 
-  const revenueByDate = orders.reduce(
+  // 👇 THAY ĐỔI 3: Chỉ tính doanh thu theo ngày từ các đơn đã giao
+  const revenueByDate = completedOrders.reduce(
     (acc, order) => {
       const date = new Date(order.createdAt).toLocaleDateString("vi-VN")
       if (!acc[date]) {
@@ -200,7 +271,10 @@ export default function AdminDashboard() {
   )
 
   const sortedRevenueDates = Object.entries(revenueByDate).sort((a, b) => {
-    return new Date(b[0]).getTime() - new Date(a[0]).getTime()
+    // Sắp xếp ngày tháng cho đúng, cần chuyển đổi "dd/mm/yyyy" sang format Date
+    const dateA = a[0].split("/").reverse().join("-")
+    const dateB = b[0].split("/").reverse().join("-")
+    return new Date(dateB).getTime() - new Date(dateA).getTime()
   })
 
   const getStatusBadge = (status: Order["status"]) => {
@@ -219,6 +293,12 @@ export default function AdminDashboard() {
       cancelled: "Đã hủy",
     }
     return <Badge className={variants[status]}>{labels[status]}</Badge>
+  }
+
+  const categoryLabels: Record<string, string> = {
+    kids: "Trẻ em",
+    teen: "Thanh thiếu niên",
+    elderly: "Người cao tuổi",
   }
 
   return (
@@ -262,6 +342,7 @@ export default function AdminDashboard() {
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
+            {/* Thẻ này giờ sẽ hiển thị totalRevenue đã được tính toán lại */}
             <div className="text-2xl font-bold">{formatPrice(totalRevenue)}</div>
           </CardContent>
         </Card>
@@ -275,6 +356,9 @@ export default function AdminDashboard() {
           <TabsTrigger value="revenue">Thống kê doanh thu</TabsTrigger>
         </TabsList>
 
+        {/* =================================== */}
+        {/* TAB QUẢN LÝ SẢN PHẨM */}
+        {/* =================================== */}
         <TabsContent value="products" className="space-y-4">
           <Card>
             <CardHeader>
@@ -296,6 +380,7 @@ export default function AdminDashboard() {
                       <DialogDescription>Điền thông tin sản phẩm mới vào form bên dưới</DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-4 py-4">
+                      {/* Form thêm sản phẩm (không đổi) */}
                       <div className="grid gap-2">
                         <Label htmlFor="name">Tên sản phẩm</Label>
                         <Input
@@ -407,6 +492,7 @@ export default function AdminDashboard() {
                       <TableHead>Hình ảnh</TableHead>
                       <TableHead>Tên sản phẩm</TableHead>
                       <TableHead>Danh mục</TableHead>
+                      <TableHead>Độ tuổi</TableHead>
                       <TableHead>Giá</TableHead>
                       <TableHead>Tồn kho</TableHead>
                       <TableHead>Thao tác</TableHead>
@@ -427,14 +513,36 @@ export default function AdminDashboard() {
                         </TableCell>
                         <TableCell className="font-medium">{product.name}</TableCell>
                         <TableCell>
+                          <Badge variant="secondary">{categoryLabels[product.category] || product.category}</Badge>
+                        </TableCell>
+                        <TableCell>
                           <Badge variant="outline">{product.ageGroup}</Badge>
                         </TableCell>
                         <TableCell>{formatPrice(product.price)}</TableCell>
                         <TableCell>{product.stock}</TableCell>
                         <TableCell>
-                          <Button variant="destructive" size="sm" onClick={() => handleDeleteProduct(product.id)}>
-                            <Trash2 className="h-4 w-4" />
-                          </Button>
+                          {/* SỬ DỤNG ALERTDIALOG CHO NÚT XÓA */}
+                          <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                              <Button variant="destructive" size="sm">
+                                <Trash2 className="h-4 w-4" />
+                              </Button>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                              <AlertDialogHeader>
+                                <AlertDialogTitle>Bạn có chắc chắn?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                  Hành động này không thể hoàn tác. Sản phẩm "{product.name}" sẽ bị xóa vĩnh viễn.
+                                </AlertDialogDescription>
+                              </AlertDialogHeader>
+                              <AlertDialogFooter>
+                                <AlertDialogCancel>Hủy</AlertDialogCancel>
+                                <AlertDialogAction onClick={() => handleDeleteProduct(product.id)}>
+                                  Xác nhận Xóa
+                                </AlertDialogAction>
+                              </AlertDialogFooter>
+                            </AlertDialogContent>
+                          </AlertDialog>
                         </TableCell>
                       </TableRow>
                     ))}
@@ -445,6 +553,9 @@ export default function AdminDashboard() {
           </Card>
         </TabsContent>
 
+        {/* =================================== */}
+        {/* TAB QUẢN LÝ ĐƠN HÀNG */}
+        {/* =================================== */}
         <TabsContent value="orders" className="space-y-4">
           <Card>
             <CardHeader>
@@ -549,6 +660,9 @@ export default function AdminDashboard() {
           </Card>
         </TabsContent>
 
+        {/* =================================== */}
+        {/* TAB QUẢN LÝ TÀI KHOẢN */}
+        {/* =================================== */}
         <TabsContent value="users" className="space-y-4">
           <Card>
             <CardHeader>
@@ -582,9 +696,28 @@ export default function AdminDashboard() {
                         <TableCell>{new Date(dbUser.createdAt).toLocaleDateString("vi-VN")}</TableCell>
                         <TableCell>
                           {dbUser.role !== "admin" && (
-                            <Button variant="destructive" size="sm" onClick={() => handleDeleteUser(dbUser.id)}>
-                              <Trash2 className="h-4 w-4" />
-                            </Button>
+                            /* SỬ DỤNG ALERTDIALOG CHO NÚT XÓA */
+                            <AlertDialog>
+                              <AlertDialogTrigger asChild>
+                                <Button variant="destructive" size="sm">
+                                  <Trash2 className="h-4 w-4" />
+                                </Button>
+                              </AlertDialogTrigger>
+                              <AlertDialogContent>
+                                <AlertDialogHeader>
+                                  <AlertDialogTitle>Bạn có chắc chắn?</AlertDialogTitle>
+                                  <AlertDialogDescription>
+                                    Hành động này không thể hoàn tác. Tài khoản "{dbUser.email}" sẽ bị xóa vĩnh viễn.
+                                  </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                  <AlertDialogCancel>Hủy</AlertDialogCancel>
+                                  <AlertDialogAction onClick={() => handleDeleteUser(dbUser.id)}>
+                                    Xác nhận Xóa
+                                  </AlertDialogAction>
+                                </AlertDialogFooter>
+                              </AlertDialogContent>
+                            </AlertDialog>
                           )}
                         </TableCell>
                       </TableRow>
@@ -596,6 +729,9 @@ export default function AdminDashboard() {
           </Card>
         </TabsContent>
 
+        {/* =================================== */}
+        {/* TAB THỐNG KÊ DOANH THU */}
+        {/* =================================== */}
         <TabsContent value="revenue" className="space-y-4">
           <Card>
             <CardHeader>
@@ -603,18 +739,18 @@ export default function AdminDashboard() {
                 <Calendar className="h-5 w-5" />
                 <div>
                   <CardTitle>Thống kê doanh thu theo ngày</CardTitle>
-                  <CardDescription>Xem doanh thu chi tiết từng ngày</CardDescription>
+                  <CardDescription>Xem doanh thu chi tiết từng ngày (chỉ tính đơn đã giao)</CardDescription>
                 </div>
               </div>
             </CardHeader>
             <CardContent>
               {sortedRevenueDates.length === 0 ? (
-                <p className="text-center text-muted-foreground py-8">Chưa có dữ liệu doanh thu</p>
+                <p className="text-center text-muted-foreground py-8">Chưa có dữ liệu doanh thu (chưa có đơn nào được giao)</p>
               ) : (
                 <div className="space-y-4">
                   <div className="rounded-lg bg-primary/10 p-4">
                     <div className="flex justify-between items-center">
-                      <span className="text-lg font-semibold">Tổng doanh thu:</span>
+                      <span className="text-lg font-semibold">Tổng doanh thu (đã giao):</span>
                       <span className="text-2xl font-bold text-primary">{formatPrice(totalRevenue)}</span>
                     </div>
                   </div>
@@ -623,13 +759,14 @@ export default function AdminDashboard() {
                     <TableHeader>
                       <TableRow>
                         <TableHead>Ngày</TableHead>
-                        <TableHead>Số đơn hàng</TableHead>
+                        <TableHead>Số đơn (đã giao)</TableHead>
                         <TableHead className="text-right">Doanh thu</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {sortedRevenueDates.map(([date, revenue]) => {
-                        const ordersOnDate = orders.filter(
+                        // 👇 THAY ĐỔI 4: Chỉ lọc số đơn đã giao thành công trong ngày
+                        const ordersOnDate = completedOrders.filter(
                           (order) => new Date(order.createdAt).toLocaleDateString("vi-VN") === date,
                         )
                         return (

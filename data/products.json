@@ -2,169 +2,126 @@
   "products": [
     {
       "id": "1",
-      "name": "Safe Watch Kids Pro",
-      "category": "kids",
-      "price": 1290000,
-      "image": "https://img6.thuthuatphanmem.vn/uploads/2022/01/27/anh-thu-cung-cute-de-thuong_014113010.jpg",
-      "description": "Đồng hồ thông minh định vị GPS cho trẻ em 4-12 tuổi",
-      "features": ["GPS chính xác", "Chống nước IP67", "Gọi 2 chiều", "Pin 5 ngày"],
-      "ageGroup": "4-12 tuổi",
-      "stock": 50
+      "name": "Blinko Play",
+      "category": "accessories",
+      "price": 152000,
+      "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-m6o6k67lkzgr65.webp",
+      "description": "Dây silicon trơn dành cho đồng hồ Blinko – bền, nhẹ, thoáng khí.",
+      "features": ["Chất liệu silicon cao cấp", "Thoải mái khi đeo", "Nhiều màu trẻ trung"],
+      "stock": 5,
+      "variants": [
+        { "name": "Play Black", "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-m6o6oga42xgoe6@resize_w900_nl.webp", "price": 152000, "stock": 1 },
+        { "name": "Play Blue", "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-m6o6oga42xe3c3@resize_w900_nl.webp", "price": 152000, "stock": 1 },
+        { "name": "Play Grass", "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-m6o6ohis9k2wfe@resize_w900_nl.webp", "price": 152000, "stock": 1 },
+        { "name": "Play Purple", "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-m6o6oki5wf6wd8@resize_w900_nl.webp", "price": 152000, "stock": 1 },
+        { "name": "Play Pink", "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-m6o6ol9ms80bf2@resize_w900_nl.webp", "price": 152000, "stock": 1 },
+        { "name": "Play White", "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-m6o6omo4qbqgd7@resize_w900_nl.webp", "price": 152000, "stock": 1 },
+        { "name": "Play Yellow", "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-m6o6onlpd6yz0f@resize_w900_nl.webp", "price": 152000, "stock": 1 }
+      ]
     },
     {
       "id": "2",
-      "name": "Safe Band Teen",
-      "category": "teen",
-      "price": 890000,
-      "image": "https://img6.thuthuatphanmem.vn/uploads/2022/01/27/anh-thu-cung-cute-de-thuong_014113010.jpg",
-      "description": "Vòng đeo tay định vị thông minh cho thanh thiếu niên",
-      "features": ["Định vị GPS/LBS", "Theo dõi sức khỏe", "Thông báo thông minh", "Pin 7 ngày"],
-      "ageGroup": "13-18 tuổi",
-      "stock": 35
+      "name": "Blinko Toons",
+      "category": "accessories",
+      "price": 142000,
+      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-m07hou0jpjhp15.webp",
+      "description": "Dây silicon có hình hoạt hình vui nhộn – phù hợp cho trẻ em và teen.",
+      "features": ["Silicon dẻo cao cấp", "Họa tiết dễ thương", "Thoáng khí, dễ vệ sinh"],
+      "stock": 6,
+      "variants": [
+        { "name": "Toons Dino", "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lusx1wia9qfm82@resize_w900_nl.webp", "price": 142000, "stock": 2 },
+        { "name": "Toons Car", "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lusx1wiab50260@resize_w900_nl.webp", "price": 142000, "stock": 0 },
+        { "name": "Toons Shark", "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lusx1wiacjki72@resize_w900_nl.webp", "price": 142000, "stock": 0 },
+        { "name": "Toons Pony", "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lusx1wiady4y07@resize_w900_nl.webp", "price": 142000, "stock": 2 },
+        { "name": "Toons Rainbow", "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lusx1wiafcpecd@resize_w900_nl.webp", "price": 142000, "stock": 0 },
+        { "name": "Toons Donut", "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-maqn1fbgovcx16@resize_w900_nl.webp", "price": 142000, "stock": 0 },
+        { "name": "Toons Astronaut", "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-maqn1gqim5xo01@resize_w900_nl.webp", "price": 142000, "stock": 2 }
+      ]
     },
     {
       "id": "3",
-      "name": "Safe Watch Senior",
-      "category": "elderly",
-      "price": 1490000,
-      "image": "https://img6.thuthuatphanmem.vn/uploads/2022/01/27/anh-thu-cung-cute-de-thuong_014113010.jpg",
-      "description": "Đồng hồ định vị cho người cao tuổi với nút SOS",
-      "features": ["Nút SOS khẩn cấp", "Màn hình lớn", "Nhắc uống thuốc", "Chống nước"],
-      "ageGroup": "60+ tuổi",
-      "stock": 28
+      "name": "Blinko Active",
+      "category": "accessories",
+      "price": 191000,
+      "image": "https://down-vn.img.susercontent.com/file/sg-11134201-7rcd4-lt1vxpu4ycmd58.webp",
+      "description": "thiết bị định vị bảo vệ chống thất lạc  Dây đeo cổ tay bằng Nylon, có thể điều chỉnh co giãn nhẹ đầy màu sắc.",
+      "features": ["Chất liệu Nylon cao cấp", "Khóa chắc chắn", "Mềm nhẹ an toàn"],
+      "stock": 7,
+      "variants": [
+        { "name": "Active Pink Pony", "image": "https://down-vn.img.susercontent.com/file/sg-11134201-7rcd4-lt1vxpu4ycmd58.webp", "price": 175000, "stock": 2},
+        { "name": "Active Yellow Dinosaur", "image": "https://down-vn.img.susercontent.com/file/sg-11134201-7rccd-lt3mk8rcufu333.webp", "price": 175000, "stock": 2 },
+        { "name": "Active Blue Shark", "image": "https://down-vn.img.susercontent.com/file/sg-11134201-7rcer-lt1ja92dn5e926.webp", "price": 175000, "stock": 2 },
+        { "name": "Active Black Rocket", "image": "https://down-vn.img.susercontent.com/file/sg-11134201-7rceu-lt1uq33zisjm15@resize_w900_nl.webp", "price": 175000, "stock": 1 }
+      ]
     },
     {
       "id": "4",
-      "name": "Safe Tracker Mini",
-      "category": "kids",
-      "price": 690000,
-      "image": "https://img6.thuthuatphanmem.vn/uploads/2022/01/27/anh-thu-cung-cute-de-thuong_014113010.jpg",
-      "description": "Thiết bị định vị mini gắn ba lô cho trẻ nhỏ",
-      "features": ["Siêu nhỏ gọn", "Pin 10 ngày", "Chống nước", "Cảnh báo vùng an toàn"],
-      "ageGroup": "3-8 tuổi",
-      "stock": 60
+      "name": "Blinko Active",
+      "category": "accessories",
+      "price": 191000,
+      "image": "https://i.postimg.cc/Znhj8VHm/Blinko-Active.png",
+      "description": "Dây vải dù có hình – bền, năng động, phong cách thể thao.",
+      "features": ["Chất liệu vải dù cao cấp", "Khóa chắc chắn", "Mềm nhẹ thoáng khí"],
+      "stock": 10,
+      "variants": [
+        { "name": "Active Pink Pony", "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lxcuv4a4fkrdf5@resize_w900_nl.webp", "price": 191000, "stock":3 },
+        { "name": "Active Yellow Dinosaur", "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lxcuv5zzyfh7cc@resize_w900_nl.webp", "price": 191000, "stock": 2 },
+        { "name": "Active Blue Shark", "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lxcuv7th97fd2b@resize_w900_nl.webp", "price": 191000, "stock": 1 },
+        { "name": "Active Black Rocket", "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lxcuv9hysonv21@resize_w900_nl.webp", "price": 191000, "stock": 4 }
+      ]
     },
     {
       "id": "5",
-      "name": "Safe Watch Kids Basic",
-      "category": "kids",
-      "price": 790000,
-      "image": "https://img6.thuthuatphanmem.vn/uploads/2022/01/27/anh-thu-cung-cute-de-thuong_014113010.jpg",
-      "description": "Đồng hồ định vị cơ bản cho trẻ mẫu giáo",
-      "features": ["Dễ sử dụng", "Màu sắc vui nhộn", "Gọi khẩn cấp", "Pin 4 ngày"],
-      "ageGroup": "3-7 tuổi",
-      "stock": 45
+      "name": "Blinko Essential",
+      "category": "accessories",
+      "price": 182000,
+      "image": "https://down-vn.img.susercontent.com/file/6fb4a5eb4c08adeeb4049a0f246bfd01.webp",
+      "description": "Dây vải dù velcro trơn – nhẹ, bám chắc, dễ điều chỉnh.",
+      "features": ["Chất liệu bền bỉ", "Khóa velcro tiện dụng", "Thoải mái khi đeo"],
+      "stock": 100,
+      "variants": [
+        { "name": "Essential Rainbow", "image": "https://down-vn.img.susercontent.com/file/89c22c9568fad224cb97470166d2b9a6@resize_w900_nl.webp", "price": 182000, "stock": 15 },
+        { "name": "Essential Pink", "image": "https://down-vn.img.susercontent.com/file/c06578d33d983fb11929e936d1bc2e1b@resize_w900_nl.webp", "price": 182000, "stock": 15 },
+        { "name": "Essential White", "image": "https://down-vn.img.susercontent.com/file/sg-11134201-23020-fnfvuv6ednnva9@resize_w900_nl.webp", "price": 182000, "stock": 15 },
+        { "name": "Essential Blue", "image": "https://down-vn.img.susercontent.com/file/e506c8afa352be0a5c7e984c775d7202@resize_w900_nl.webp", "price": 182000, "stock": 15 },
+        { "name": "Essential Black", "image": "https://down-vn.img.susercontent.com/file/22ee2ceb952d93b1fdea03ef3a474268@resize_w900_nl.webp", "price": 182000, "stock": 15 },
+        { "name": "Essential Rainbow Special", "image": "https://down-vn.img.susercontent.com/file/5ac5002dd3636038de1569c121abbf66@resize_w900_nl.webp", "price": 182000, "stock": 10 }
+      ]
     },
     {
       "id": "6",
-      "name": "Safe Band Sport Teen",
-      "category": "teen",
-      "price": 1190000,
-      "image": "https://img6.thuthuatphanmem.vn/uploads/2022/01/27/anh-thu-cung-cute-de-thuong_014113010.jpg",
-      "description": "Vòng thể thao định vị cho teen năng động",
-      "features": ["Chống nước 5ATM", "Đo nhịp tim", "Chế độ thể thao", "Pin 10 ngày"],
-      "ageGroup": "12-18 tuổi",
-      "stock": 40
+      "name": "Blinko Fit",
+      "category": "accessories",
+      "price": 168000,
+      "image": "https://postimg.cc/CdYWMbQV",
+      "description": "Dây vải dù trơn – phong cách tối giản, phù hợp mọi lứa tuổi.",
+      "features": ["Thoáng khí", "Độ bền cao", "Đa dạng màu sắc"],
+      "stock": 100,
+      "variants": [
+        { "name": "Fit StarLight", "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-mb6dl3qow3t17a.webp", "price": 168000, "stock": 15 },
+        { "name": "Fit Blue", "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-mb6dl86ie89100.webp", "price": 168000, "stock": 15 },
+        { "name": "Fit Pink", "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-mb6dlhyc3d8954.webp", "price": 168000, "stock": 15 },
+        { "name": "Fit Red", "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-mb6dlt1lv39h4d.webp", "price": 168000, "stock": 15 },
+        { "name": "Fit Black", "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-mb6dltzghjyddc.webp", "price": 168000, "stock": 15 },
+        { "name": "Fit Green", "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-mb6dg4i96gqt46.webp", "price": 168000, "stock": 15 },
+        { "name": "Fit Grey", "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-mb6dm73favnd7a.webp", "price": 168000, "stock": 10 },
+        { "name": "Fit Purple", "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-mb6dmdlvrscla5.webp", "price": 168000, "stock": 10 }
+      ]
     },
     {
       "id": "7",
-      "name": "Safe Pendant Senior",
-      "category": "elderly",
-      "price": 990000,
-      "image": "https://img6.thuthuatphanmem.vn/uploads/2022/01/27/anh-thu-cung-cute-de-thuong_014113010.jpg",
-      "description": "Mặt dây chuyền định vị SOS cho người già",
-      "features": ["Thiết kế trang sức", "Nút SOS lớn", "Nhẹ nhàng", "Pin 15 ngày"],
-      "ageGroup": "65+ tuổi",
-      "stock": 32
-    },
-    {
-      "id": "8",
-      "name": "Safe Watch Premium Kids",
-      "category": "kids",
-      "price": 1590000,
-      "image": "https://img6.thuthuatphanmem.vn/uploads/2022/01/27/anh-thu-cung-cute-de-thuong_014113010.jpg",
-      "description": "Đồng hồ thông minh cao cấp với camera cho trẻ em",
-      "features": ["Camera video call", "4G LTE", "AI trợ lý", "Pin 6 ngày"],
-      "ageGroup": "8-14 tuổi",
-      "stock": 25
-    },
-    {
-      "id": "9",
-      "name": "Safe Band Fitness Teen",
-      "category": "teen",
-      "price": 950000,
-      "image": "/placeholder.svg?height=400&width=400",
-      "description": "Vòng theo dõi sức khỏe và định vị cho teen",
-      "features": ["Đo SpO2", "Giấc ngủ", "Stress", "Pin 12 ngày"],
-      "ageGroup": "13-19 tuổi",
-      "stock": 38
-    },
-    {
-      "id": "10",
-      "name": "Safe Watch Health Senior",
-      "category": "elderly",
-      "price": 1790000,
-      "image": "/placeholder.svg?height=400&width=400",
-      "description": "Đồng hồ sức khỏe định vị cho người cao tuổi",
-      "features": ["Đo huyết áp", "ECG", "Phát hiện ngã", "Pin 5 ngày"],
-      "ageGroup": "60+ tuổi",
-      "stock": 20
-    },
-    {
-      "id": "11",
-      "name": "Safe Clip Kids",
-      "category": "kids",
-      "price": 590000,
-      "image": "/placeholder.svg?height=400&width=400",
-      "description": "Kẹp định vị gắn quần áo, giày dép",
-      "features": ["Siêu nhỏ", "Kẹp chắc chắn", "Chống nước", "Pin 8 ngày"],
-      "ageGroup": "2-10 tuổi",
-      "stock": 55
-    },
-    {
-      "id": "12",
-      "name": "Safe Watch Style Teen",
-      "category": "teen",
-      "price": 1390000,
-      "image": "/placeholder.svg?height=400&width=400",
-      "description": "Đồng hồ thời trang định vị cho teen sành điệu",
-      "features": ["Thiết kế thời trang", "Màn hình AMOLED", "Tùy chỉnh mặt đồng hồ", "Pin 8 ngày"],
-      "ageGroup": "14-19 tuổi",
-      "stock": 30
-    }
-  ],
-  "categories": [
-    {
-      "id": "kids",
-      "name": "Trẻ em",
-      "description": "Thiết bị định vị cho trẻ em 2-12 tuổi",
-      "ageRange": "2-12 tuổi"
-    },
-    {
-      "id": "teen",
-      "name": "Thanh thiếu niên",
-      "description": "Thiết bị thông minh cho teen 13-19 tuổi",
-      "ageRange": "13-19 tuổi"
-    },
-    {
-      "id": "elderly",
-      "name": "Người cao tuổi",
-      "description": "Thiết bị an toàn cho người già 60+",
-      "ageRange": "60+ tuổi"
-    }
-  ],
-  "users": [
-    {
-      "email": "admin@safe.com",
-      "password": "admin123",
-      "name": "Admin Safe",
-      "role": "admin"
-    },
-    {
-      "email": "user@safe.com",
-      "password": "user123",
-      "name": "Người dùng",
-      "role": "user"
+      "name": "Blinko Fit",
+      "category": "accessories",
+      "price": 178000,
+      "image": "https://postimg.cc/CdYWMbQV",
+      "description": "Vòng cổ Blinko cho trẻ em - Không bao giờ mất con - Giá đỡ thẻ không khí TPU mềm có dây đeo cổ bằng da màu đen 20 Inch",
+      "features": ["tiện dụng", "thời trang", "an toàn"],
+      "stock": 0,
+      "variants": [
+        { "name": "Fit StarLight", "image": "https://down-vn.img.susercontent.com/file/sg-11134201-7rdvq-lxctfvuxk5t248.webp", "price": 178000, "stock": 0 },
+        { "name": "Fit Blue", "image": "https://down-vn.img.susercontent.com/file/sg-11134201-7rdvs-lxctfzls1eto06.webp", "price": 178000, "stock": 0 }
+        
+      ]
     }
   ]
 }

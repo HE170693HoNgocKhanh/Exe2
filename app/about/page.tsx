@@ -12,7 +12,7 @@ export default function AboutPage() {
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl mb-6 text-balance">
-              Về Safe - An Toàn Cho Người Thân
+              Về Blink - An Toàn Cho Người Thân
             </h1>
             <p className="text-lg text-muted-foreground md:text-xl text-pretty">
               Chúng tôi cam kết mang đến những thiết bị định vị GPS thông minh, giúp bạn luôn yên tâm về sự an toàn của

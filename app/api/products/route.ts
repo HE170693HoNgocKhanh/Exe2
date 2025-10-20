@@ -30,13 +30,28 @@ function writeDatabase(data: any) {
   }
 }
 
-// GET - Lấy danh sách sản phẩm
-export async function GET() {
+// ✅ GET - Lấy danh sách sản phẩm (hỗ trợ tìm kiếm)
+export async function GET(request: NextRequest) {
   try {
     console.log("[v0] GET /api/products called")
     const db = readDatabase()
     console.log("[v0] Products count:", db.products?.length || 0)
-    return NextResponse.json({ products: db.products || [] })
+
+    // 🔍 Lấy từ khóa tìm kiếm (nếu có)
+    const { searchParams } = new URL(request.url)
+    const searchQuery = searchParams.get("search")?.toLowerCase() || ""
+
+    let filteredProducts = db.products || []
+
+    // Nếu có từ khóa thì lọc sản phẩm
+    if (searchQuery) {
+      filteredProducts = filteredProducts.filter((p: any) =>
+        p.name?.toLowerCase().includes(searchQuery)
+      )
+      console.log(`[v0] Filtered ${filteredProducts.length} products for search: "${searchQuery}"`)
+    }
+
+    return NextResponse.json({ products: filteredProducts })
   } catch (error) {
     console.error("[v0] GET /api/products error:", error)
     return NextResponse.json({ error: "Failed to load products" }, { status: 500 })
@@ -50,13 +65,9 @@ export async function POST(request: NextRequest) {
     const product = await request.json()
     const db = readDatabase()
 
-    if (!db.products) {
-      db.products = []
-    }
+    if (!db.products) db.products = []
 
-    if (!product.id) {
-      product.id = `product-${Date.now()}`
-    }
+    if (!product.id) product.id = `product-${Date.now()}`
 
     db.products.push(product)
     writeDatabase(db)
