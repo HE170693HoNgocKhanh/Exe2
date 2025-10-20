@@ -44,7 +44,7 @@
   "products": [
     {
       "id": "1",
-      "name": "Safe Watch Kids Pro",
+      "name": "Blinko Play",
       "category": "kids",
       "price": 140000,
       "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-m6o6k67lkzgr65.webp",
@@ -60,7 +60,7 @@
     },
     {
       "id": "2",
-      "name": "Safe Band Teen",
+      "name": "Blinko Toons",
       "category": "teen",
       "price": 152000,
       "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-m07hou0jpjhp15.webp",
@@ -76,7 +76,7 @@
     },
     {
       "id": "3",
-      "name": "Safe Watch Senior",
+      "name": " Blinko YUDESHUI",
       "category": "elderly",
       "price": 175000,
       "image": "https://down-vn.img.susercontent.com/file/sg-11134201-7rcd4-lt1vxpu4ycmd58.webp",
@@ -92,7 +92,7 @@
     },
     {
       "id": "4",
-      "name": "Safe Tracker Mini",
+      "name": "Blinko Active",
       "category": "kids",
       "price": 191000,
       "image": "https://i.postimg.cc/Znhj8VHm/Blinko-Active.png",
@@ -108,7 +108,7 @@
     },
     {
       "id": "5",
-      "name": "Safe Watch Kids Basic",
+      "name": "Blinko Essential",
       "category": "kids",
       "price": 182000,
       "image": "https://down-vn.img.susercontent.com/file/6fb4a5eb4c08adeeb4049a0f246bfd01.webp",
@@ -124,7 +124,7 @@
     },
     {
       "id": "6",
-      "name": "Safe Band Sport Teen",
+      "name": "Blinko Fit",
       "category": "teen",
       "price": 168000,
       "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-mb6dl3qow3t17a.webp",
@@ -140,7 +140,7 @@
     },
     {
       "id": "7",
-      "name": "Safe Pendant Senior",
+      "name": "Blinko Ring",
       "category": "elderly",
       "price": 178000,
       "image": "https://down-vn.img.susercontent.com/file/sg-11134201-7rdvq-lxctfvuxk5t248.webp",

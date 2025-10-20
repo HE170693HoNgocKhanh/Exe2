@@ -140,7 +140,7 @@ export default function HomePage() {
                 className="rounded-lg bg-green-100 p-4 shadow-sm text-green-900"
               >
                 <div className="text-2xl font-bold">Hiệu năng</div>
-                <div className="text-sm">Pin bền bỉ</div>
+                <div className="text-sm">Pin bền bỉ 12 tháng</div>
               </motion.div>
             </div>
           </div>
